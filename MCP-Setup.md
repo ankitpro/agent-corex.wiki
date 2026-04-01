@@ -30,6 +30,8 @@ agent-corex init
 agent-corex status
 ```
 
+> **Using uvx?** `agent-corex init` injects the binary path. If you run agent-corex via `uvx` only (no global install), use the [manual uvx config](#manual-setup--uvx) below instead.
+
 ---
 
 ## Manual Setup
@@ -169,6 +171,82 @@ agent-corex retrieve "read a file"
 ```
 
 In your AI tool, you should now see `agent-corex` as an available MCP server, and `retrieve_tools` as an available tool.
+
+---
+
+---
+
+## Manual Setup — uvx
+
+If you use [uv](https://docs.astral.sh/uv/) and want your AI tool to launch agent-corex via `uvx` (no global install required):
+
+### Claude Desktop
+
+**Config file locations:**
+
+| OS | Path |
+|----|------|
+| Windows | `%APPDATA%\Claude\claude_desktop_config.json` |
+| macOS | `~/Library/Application Support/Claude/claude_desktop_config.json` |
+| Linux | `~/.config/Claude/claude_desktop_config.json` |
+
+**Add to config:**
+```json
+{
+  "mcpServers": {
+    "agent-corex": {
+      "command": "uvx",
+      "args": ["agent-corex", "serve"]
+    }
+  }
+}
+```
+
+### Cursor
+
+**Config file locations:**
+
+| OS | Path |
+|----|------|
+| Windows | `%APPDATA%\Cursor\User\settings.json` |
+| macOS | `~/Library/Application Support/Cursor/User/settings.json` |
+| Linux | `~/.config/Cursor/User/settings.json` |
+
+**Add to config:**
+```json
+{
+  "mcpServers": {
+    "agent-corex": {
+      "command": "uvx",
+      "args": ["agent-corex", "serve"]
+    }
+  }
+}
+```
+
+### VS Code
+
+**Add to `settings.json`:**
+```json
+{
+  "mcp": {
+    "servers": {
+      "agent-corex": {
+        "type": "stdio",
+        "command": "uvx",
+        "args": ["agent-corex", "serve"]
+      }
+    }
+  }
+}
+```
+
+**Pin to a specific version:**
+```json
+"args": ["agent-corex@1.8.0", "serve"]
+```
+
+> `uvx` must be on your system PATH. If the AI tool can't find it, use the absolute path (e.g. `/Users/you/.local/bin/uvx`).
 
 ---
 
